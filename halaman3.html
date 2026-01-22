@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kue Ulang Tahun</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ff9a9e, #fecfef);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: auto; /* Ubah dari hidden agar bisa scroll jika konten lebih tinggi */
+            height: auto; /* Ubah agar tinggi menyesuaikan konten */
+            position: relative;
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 50px;
+            max-width: 100%; /* Pastikan tidak melebihi lebar layar */
+            box-sizing: border-box; /* Agar padding tidak menambah lebar */
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+        .cake {
+            width: 300px;
+            height: 200px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        .cake svg {
+            width: 100%;
+            height: 100%;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* Jarak antar tombol */
+            margin-bottom: 20px;
+            flex-wrap: wrap; /* Agar tombol wrap di layar kecil */
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+            min-width: 150px; /* Minimal lebar tombol agar tidak terlalu kecil */
+        }
+        button:hover {
+            background: #feca57;
+        }
+        .instruction {
+            font-size: 1.2em;
+            margin-top: 20px;
+            color: #ffeaa7;
+        }
+        /* Modal untuk foto dan pesan */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            color: black;
+            width: 90%; /* Responsif: lebar maksimal 90% di layar kecil */
+            box-sizing: border-box;
+        }
+        .modal img {
+            width: 200px; /* Frame sama seperti halaman2 */
+            height: 200px; /* Frame sama seperti halaman2 */
+            object-fit: cover; /* Agar gambar pas di kotak tanpa distorsi */
+            box-shadow: 0 0 20px rgba(0,0,0,0.3); /* Shadow sama seperti halaman2 */
+            border-radius: 10px;
+            margin-bottom: 10px;
+            max-width: 100%; /* Responsif: gambar tidak melebihi lebar modal */
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: black;
+        }
+
+        /* MEDIA QUERY UNTUK HP (LAYAR KECIL) */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px; /* Padding lebih kecil di HP */
+            }
+            h1 {
+                font-size: 2em; /* Font judul lebih kecil */
+            }
+            p {
+                font-size: 1.2em; /* Font paragraf lebih kecil */
+            }
+            .cake {
+                width: 250px; /* Kue lebih kecil di HP */
+                height: 167px;
+            }
+            button {
+                padding: 12px 20px; /* Tombol lebih kecil */
+                font-size: 1em;
+                min-width: 120px;
+            }
+            .modal-content {
+                padding: 15px; /* Padding modal lebih kecil */
+                max-width: 90vw; /* Lebar maksimal 90% viewport */
+            }
+            .modal img {
+                width: 150px; /* Gambar lebih kecil di HP */
+                height: 150px;
+            }
+            .instruction {
+                font-size: 1em;
+            }
+        }
+
+        /* MEDIA QUERY UNTUK LAPTOP (LAYAR SEDANG) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            h1 {
+                font-size: 2.5em; /* Sedikit lebih kecil dari desktop besar */
+            }
+            p {
+                font-size: 1.3em;
+            }
+            .cake {
+                width: 280px; /* Kue sedikit lebih kecil */
+                height: 187px;
+            }
+            .modal img {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Selamat Ulang Tahun!</h1>
+        <p>Sebuah kue spesial untuk kamu. Klik tombol di bawah untuk meniup lilin! 🎂🕯️</p>
+        
+        <!-- Gambar kue ulang tahun dengan SVG -->
+        <div class="cake">
+            <svg viewBox="0 0 300 200">
+                <!-- Lapisan kue bawah -->
+                <rect x="50" y="120" width="200" height="40" fill="#d2691e" rx="10"/>
+                <!-- Lapisan kue atas -->
+                <rect x="40" y="100" width="220" height="30" fill="#f4a460" rx="10"/>
+                <!-- Lilin -->
+                <rect x="145" y="70" width="10" height="30" fill="#fff"/>
+                <circle cx="150" cy="65" r="8" fill="#ff4500"/>
+                <!-- Api lilin -->
+                <polygon points="150,60 145,70 155,70" fill="#ffd700"/>
+                <!-- Hiasan kue -->
+                <circle cx="100" y="110" r="5" fill="#ff69b4"/>
+                <circle cx="200" y="110" r="5" fill="#ff69b4"/>
+                <circle cx="150" y="90" r="5" fill="#ff69b4"/>
+            </svg>
+        </div>
+        
+        <!-- Container untuk tombol sejajar -->
+        <div class="button-container">
+            <button onclick="blowCandles()">Tiup Lilin</button>
+            <button onclick="nextPage()">Next</button>
+        </div>
+        
+        <p class="instruction">Klik tombol untuk meniup lilin dan lihat kejutan spesial!</p>
+    </div>
+
+    <!-- Modal untuk foto dan pesan -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="ultah.jpeg" alt="Foto Cinta"> <!-- Ganti dengan foto Anda -->
+            <p id="modalMessage">Selamat Ulang Tahun, Sayang! Semoga tahun ini penuh kebahagiaan dan cinta. Aku sayang kamu! 🎉❤️</p>
+        </div>
+    </div>
+
+    <!-- Backsound MP3 -->
+    <audio id="bgMusic" loop>
+        <source src="hari ini .mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung audio.
+    </audio>
+
+    <script>
+        // Fungsi untuk meniup lilin dan tampilkan modal
+        function blowCandles() {
+            const modal = document.getElementById('myModal');
+            const music = document.getElementById('bgMusic');
+            modal.style.display = 'flex';
+            // Mainkan lagu saat klik
+            music.play().catch(e => console.log('Autoplay diblokir, lagu akan main saat interaksi.'));
+        }
+
+        // Fungsi untuk tutup modal
+        function closeModal() {
+            document.getElementById('myModal').style.display = 'none';
+        }
+
+        // Klik di luar modal untuk tutup
+        window.onclick = function(event) {
+            const modal = document.getElementById('myModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function nextPage() {
+            window.location.href = 'halaman4.html'; // Arahkan ke halaman4.html
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Tambahkan ini untuk responsivitas HP -->
+<title>Teka-Teki Puzzle Foto</title>
+
+<style>
+    body {
+        margin: 0;
+        height: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to top, #fbc2eb, #a6c1ee);
+        font-family: Arial, sans-serif;
+        overflow: auto;
+        padding: 20px;
+    }
+
+    .container {
+        text-align: center;
+        position: relative;
+        max-width: 100%;
+        width: 100%; /* Pastikan container mengisi lebar layar */
+    }
+
+    h1 {
+        color: white;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        font-size: 1.5em; /* Responsif: ukuran font menyesuaikan */
+    }
+
+    /* PUZZLE CONTAINER - RESPONSIF */
+    .puzzle-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* Gunakan fr untuk proporsi */
+        grid-template-rows: repeat(3, 1fr);
+        gap: 5px;
+        margin: 20px auto;
+        width: 80vw; /* Responsif: 80% lebar viewport */
+        height: 80vw; /* Tinggi sama dengan lebar untuk persegi */
+        max-width: 315px; /* Maksimal di layar besar */
+        max-height: 315px;
+        border: 2px solid #fff;
+        background: rgba(255,255,255,0.1);
+        border-radius: 10px;
+        position: relative;
+    }
+
+    .puzzle-piece {
+        width: 100%; /* Isi seluruh grid cell */
+        height: 100%;
+        background-size: 300px 300px; /* Tetap untuk gambar */
+        background-image: url('kita bersama.jpeg'); /* GANTI DENGAN FOTO YANG INGIN DIPUZZLE */
+        cursor: pointer;
+        border-radius: 5px;
+        transition: transform 0.2s;
+    }
+
+    .puzzle-piece:hover {
+        transform: scale(1.05);
+    }
+
+    /* POSISI AWAL PUZZLE (ACAK) - Tetap sama */
+    .piece-1 { background-position: 0 0; }
+    .piece-2 { background-position: -100px 0; }
+    .piece-3 { background-position: -200px 0; }
+    .piece-4 { background-position: 0 -100px; }
+    .piece-5 { background-position: -100px -100px; }
+    .piece-6 { background-position: -200px -100px; }
+    .piece-7 { background-position: 0 -200px; }
+    .piece-8 { background-position: -100px -200px; }
+    .piece-9 { background-position: -200px -200px; }
+
+    /* AREA SHUFFLE - RESPONSIF */
+    .shuffle-area {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 5px;
+        margin: 20px auto;
+        width: 80vw;
+        height: 80vw;
+        max-width: 315px;
+        max-height: 315px;
+    }
+
+    /* MEDIA QUERY UNTUK HP (LAYAR KECIL) */
+    @media (max-width: 768px) {
+        .puzzle-container, .shuffle-area {
+            width: 90vw; /* Lebih lebar di HP */
+            height: 90vw;
+            gap: 3px; /* Gap lebih kecil untuk sentuhan jari */
+        }
+        h1 {
+            font-size: 1.2em; /* Font lebih kecil di HP */
+        }
+        p {
+            font-size: 1em;
+        }
+        .next-btn {
+            padding: 12px 25px; /* Tombol lebih kecil */
+            font-size: 0.9em;
+        }
+        .close-btn {
+            width: 35px; /* Lebih kecil di HP */
+            height: 35px;
+            font-size: 1.2em;
+        }
+    }
+
+    .next-btn {
+        margin-top: 20px;
+        padding: 14px 30px;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(45deg, #ffd93d, #ffb703);
+        color: #333;
+        cursor: pointer;
+        animation: pulse 1.5s infinite;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        opacity: 0;
+    }
+
+    .next-btn.show {
+        opacity: 1;
+    }
+
+    /* Hover */
+    .next-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    /* Klik */
+    .next-btn:active {
+        transform: scale(0.95);
+    }
+
+    /* Animasi denyut */
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(255, 217, 61, 0.7);
+        }
+        70% {
+            box-shadow: 0 0 0 20px rgba(255, 217, 61, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(255, 217, 61, 0);
+        }
+    }
+
+    p {
+        color: white;
+        font-size: 1.2em;
+        margin-top: 15px;
+    }
+
+    /* OVERLAY FINISH ANIMASI */
+    .finish-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.5s ease;
+        z-index: 1000;
+    }
+
+    .finish-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .finish-content {
+        text-align: center;
+        color: white;
+        font-size: 2em;
+        animation: celebrate 2s ease-in-out;
+        position: relative;
+        background: rgba(255,255,255,0.1);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #ff6b6b;
+        color: white;
+        border: 2px solid white;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 1.5em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .close-btn:hover {
+        background: #e55a5a;
+        transform: scale(1.1);
+        box-shadow: 0 7px 20px rgba(0,0,0,0.4);
+    }
+
+    .close-btn:active {
+        transform: scale(0.95);
+    }
+
+    @keyframes celebrate {
+        0% { transform: scale(0.5); opacity: 0; }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* CONFETTI ANIMASI */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #ffd93d;
+        animation: fall 3s linear infinite;
+    }
+
+    .confetti:nth-child(odd) {
+        background: #ff6b6b;
+    }
+
+    .confetti:nth-child(3n) {
+        background: #a6c1ee;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-100vh) rotate(0deg); }
+        100% { transform: translateY(100vh) rotate(360deg); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Teka-Teki Puzzle Foto Untuk Kamu 🧩</h1>
+
+    <p>Susun potongan-potongan foto ini menjadi satu gambar utuh! Klik potongan untuk memindahkannya ke posisi yang benar.</p>
+
+    <!-- PUZZLE AREA -->
+    <div class="puzzle-container" id="puzzle">
+        <div class="puzzle-piece piece-1" data-pos="1"></div>
+        <div class="puzzle-piece piece-2" data-pos="2"></div>
+        <div class="puzzle-piece piece-3" data-pos="3"></div>
+        <div class="puzzle-piece piece-4" data-pos="4"></div>
+        <div class="puzzle-piece piece-5" data-pos="5"></div>
+        <div class="puzzle-piece piece-6" data-pos="6"></div>
+        <div class="puzzle-piece piece-7" data-pos="7"></div>
+        <div class="puzzle-piece piece-8" data-pos="8"></div>
+        <div class="puzzle-piece piece-9" data-pos="9"></div>
+    </div>
+
+    <!-- SHUFFLE AREA (POTONGAN ACAK) -->
+    <div class="shuffle-area" id="shuffle">
+        <!-- Potongan akan dipindahkan ke sini saat diklik -->
+    </div>
+
+    <button class="next-btn" id="nextBtn" onclick="nextPage()">
+        Next 
+    </button>
+</div>
+
+<!-- OVERLAY FINISH -->
+<div class="finish-overlay" id="finishOverlay">
+    <div class="finish-content">
+        <button class="close-btn" onclick="closeFinish()">✕</button>
+        Selamat berhasil! 🎉
+        <!-- CONFETTI ELEMENTS -->
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+    </div>
+</div>
+
+<!-- LAGU -->
+<audio id="puzzleMusic">
+    <source src="lagu halaman5.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let puzzlePieces = document.querySelectorAll('.puzzle-piece');
+let puzzleContainer = document.getElementById('puzzle');
+let shuffleArea = document.getElementById('shuffle');
+let nextBtn = document.getElementById('nextBtn');
+let finishOverlay = document.getElementById('finishOverlay');
+let music = document.getElementById('puzzleMusic');
+let musicPlayed = false; // Flag untuk memastikan musik hanya dimainkan sekali saat klik pertama
+
+// Acak posisi awal puzzle
+function shufflePuzzle() {
+    let pieces = Array.from(puzzlePieces);
+    pieces.sort(() => Math.random() - 0.5);
+    pieces.forEach(piece => {
+        shuffleArea.appendChild(piece);
+    });
+}
+
+// Klik potongan untuk memindahkan ke puzzle atau shuffle
+puzzlePieces.forEach(piece => {
+    piece.addEventListener('click', () => {
+        // Mainkan musik saat klik pertama kali
+        if (!musicPlayed) {
+            music.play();
+            musicPlayed = true;
+        }
+
+        if (piece.parentElement === puzzleContainer) {
+            shuffleArea.appendChild(piece);
+        } else {
+            puzzleContainer.appendChild(piece);
+        }
+        checkPuzzle();
+    });
+});
+
+// Cek apakah puzzle sudah benar (semua di posisi data-pos)
+function checkPuzzle() {
+    let piecesInPuzzle = puzzleContainer.querySelectorAll('.puzzle-piece');
+    let isComplete = true;
+    piecesInPuzzle.forEach((piece, index) => {
+        if (parseInt(piece.dataset.pos) !== index + 1) {
+            isComplete = false;
+        }
+    });
+    if (isComplete && piecesInPuzzle.length === 9) {
+        // Tampilkan animasi finish
+        finishOverlay.classList.add('show');
+    }
+}
+
+// Fungsi untuk close overlay
+function closeFinish() {
+    finishOverlay.classList.remove('show');
+    nextBtn.classList.add('show'); // Tampilkan next button setelah close
+}
+
+// Shuffle saat load
+shufflePuzzle();
+
+function nextPage() {
+    window.location.href = "halaman6.html"; // Sekarang aktif mengarah ke halaman6
+}
+</script>
+
+</body>
+</html>

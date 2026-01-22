@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kado Untuk Kamu</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to top, #fbc2eb, #a6c1ee);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        position: relative;
+    }
+
+    h1 {
+        color: white;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    /* KADO */
+    .gift {
+        width: 160px;
+        height: 160px;
+        background: #ff6b6b;
+        border-radius: 12px;
+        position: relative;
+        cursor: pointer;
+        margin: auto;
+        transition: transform 0.5s;
+    }
+
+    .gift::before {
+        content: "";
+        position: absolute;
+        width: 22px;
+        height: 160px;
+        background: #ffd93d;
+        left: 69px;
+        top: 0;
+    }
+
+    .gift::after {
+        content: "";
+        position: absolute;
+        width: 160px;
+        height: 22px;
+        background: #ffd93d;
+        top: 69px;
+        left: 0;
+    }
+
+    /* FOTO BUNGA */
+    .flower-img {
+        position: absolute;
+        top: 100px;
+        left: 50%;
+        transform: translate(-50%, 50px);
+        width: 160px;
+        opacity: 0;
+        transition: all 1.2s ease;
+        border-radius: 15px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    /* Saat kado dibuka */
+    .open .flower-img {
+        opacity: 1;
+        transform: translate(-50%, -120px);
+    }
+
+    .open .gift {
+        transform: scale(0.9) rotate(5deg);
+    }
+
+    p {
+        margin-top: 15px;
+        color: white;
+        font-size: 1.2em;
+    }
+
+    .next-btn {
+    margin-top: 20px;
+    padding: 14px 30px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ffd93d, #ffb703);
+    color: #333;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Hover */
+.next-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* Klik */
+.next-btn:active {
+    transform: scale(0.95);
+}
+
+/* Animasi denyut */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 217, 61, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 20px rgba(255, 217, 61, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 217, 61, 0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="giftBox">
+    <h1>Aku Kasih Kado Buat Kamu 🎁</h1>
+
+    <div class="gift" onclick="openGift()"></div>
+    <script>
+function openGift() {
+    const box = document.getElementById("giftBox");
+    const music = document.getElementById("giftMusic");
+
+    box.classList.add("open");
+    music.play();
+}
+
+function nextPage() {
+    window.location.href = "halaman5.html";
+}
+</script>
+
+
+    <!-- GANTI FOTO BUNGA DI SINI -->
+    <img src="bunga.png" class="flower-img" alt="Bunga Untuk Kamu">
+
+    <p>Klik kado nya ya ❤️</p>
+    
+
+    <button class="next-btn" onclick="nextPage()">
+    Next 
+</button>
+
+</div>
+
+<!-- LAGU -->
+<audio id="giftMusic">
+    <source src="lagu sayang.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openGift() {
+    const box = document.getElementById("giftBox");
+    const music = document.getElementById("giftMusic");
+
+    box.classList.add("open");
+    music.play();
+}
+</script>
+
+</body>
+</html>

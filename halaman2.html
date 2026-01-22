@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Game Pesan Cinta</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ff9a9e, #fecfef);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: auto; /* Ubah dari hidden agar bisa scroll jika konten lebih tinggi */
+            height: auto; /* Ubah agar tinggi menyesuaikan konten */
+            position: relative;
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 50px;
+            max-width: 100%; /* Pastikan tidak melebihi lebar layar */
+            box-sizing: border-box; /* Agar padding tidak menambah lebar */
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+        .heart {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 2;
+        }
+        .heart:hover {
+            transform: scale(1.2);
+        }
+        .heart svg {
+            width: 100%;
+            height: 100%;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* Jarak antar tombol */
+            margin-bottom: 20px;
+            flex-wrap: wrap; /* Agar tombol wrap di layar kecil */
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+            min-width: 150px; /* Minimal lebar tombol agar tidak terlalu kecil */
+        }
+        button:hover {
+            background: #feca57;
+        }
+        .instruction {
+            font-size: 1.2em;
+            margin-top: 20px;
+            color: #ffeaa7;
+        }
+        /* Modal untuk foto dan pesan */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            color: black;
+            width: 90%; /* Responsif: lebar maksimal 90% di layar kecil */
+            box-sizing: border-box;
+        }
+        .modal img {
+            width: 200px; /* Sama seperti halaman1: persegi */
+            height: 200px; /* Sama seperti halaman1: persegi */
+            object-fit: cover; /* Agar gambar pas di kotak tanpa distorsi */
+            box-shadow: 0 0 20px rgba(0,0,0,0.3); /* Shadow sama seperti halaman1 */
+            border-radius: 10px;
+            margin-bottom: 10px;
+            max-width: 100%; /* Responsif: gambar tidak melebihi lebar modal */
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: black;
+        }
+
+        /* MEDIA QUERY UNTUK HP (LAYAR KECIL) */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px; /* Padding lebih kecil di HP */
+            }
+            h1 {
+                font-size: 2em; /* Font judul lebih kecil */
+            }
+            p {
+                font-size: 1.2em; /* Font paragraf lebih kecil */
+            }
+            .heart {
+                width: 40px; /* Hati lebih kecil di HP */
+                height: 40px;
+            }
+            button {
+                padding: 12px 20px; /* Tombol lebih kecil */
+                font-size: 1em;
+                min-width: 120px;
+            }
+            .modal-content {
+                padding: 15px; /* Padding modal lebih kecil */
+                max-width: 90vw; /* Lebar maksimal 90% viewport */
+            }
+            .modal img {
+                width: 150px; /* Gambar lebih kecil di HP */
+                height: 150px;
+            }
+            .instruction {
+                font-size: 1em;
+            }
+        }
+
+        /* MEDIA QUERY UNTUK LAPTOP (LAYAR SEDANG) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            h1 {
+                font-size: 2.5em; /* Sedikit lebih kecil dari desktop besar */
+            }
+            p {
+                font-size: 1.3em;
+            }
+            .heart {
+                width: 45px; /* Hati sedikit lebih kecil */
+                height: 45px;
+            }
+            .modal img {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mini Game: Klik Hati untuk Pesan Cinta!</h1>
+        <p>Klik hati yang bergerak di layar untuk mendapatkan foto dan pesan romantis dari aku. Ada 5 hati spesial! 💖❤️</p>
+        
+        <!-- Container untuk tombol sejajar -->
+        <div class="button-container">
+            <button onclick="backToMain()">Kembali ke Halaman Utama</button>
+            <button onclick="nextPage()">Next</button>
+        </div>
+        
+        <p class="instruction">Klik hati yang muncul untuk mulai!</p>
+    </div>
+
+    <!-- 5 Hati SVG yang bergerak random -->
+    <div class="heart" id="heart1" onclick="showModal(0)">
+        <svg viewBox="0 0 24 24" fill="#ff6b6b">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+    <div class="heart" id="heart2" onclick="showModal(1)">
+        <svg viewBox="0 0 24 24" fill="#ff6b6b">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+    <div class="heart" id="heart3" onclick="showModal(2)">
+        <svg viewBox="0 0 24 24" fill="#ff6b6b">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+    <div class="heart" id="heart4" onclick="showModal(3)">
+        <svg viewBox="0 0 24 24" fill="#ff6b6b">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+    <div class="heart" id="heart5" onclick="showModal(4)">
+        <svg viewBox="0 0 24 24" fill="#ff6b6b">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+
+    <!-- Modal untuk foto dan pesan -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="" alt="Foto Cinta">
+            <p id="modalMessage"></p>
+        </div>
+    </div>
+
+    <!-- Backsound MP3 (sama seperti halaman1) -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="kalo ada 9.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung audio.
+    </audio>
+
+    <script>
+        // Array data untuk 5 hati: [foto URL, pesan]
+        const heartData = [
+            ["foto1.jpeg", "makasih udah support aku selalu sayang. Selamat ulang tahun, sayang! 😘"],
+            ["foto2.jpeg", "Dengan kamu, hidupku penuh warna. Aku sayang kamu lebih dari kata-kata. ❤️"],
+            ["foto3.jpeg", "maaf cuma bisa kasih hadiah ini yaa. i love you!"],
+            ["foto4.jpeg", "Terima kasih sudah jadi bagian hidupku. Kamu sempurna untukku. 💕"],
+            ["foto5.jpeg", "Aku cinta kamu dari dulu, sekarang, dan selamanya. Semoga tahun ini indah! 🎉"]
+        ];
+
+        // Fungsi untuk gerakan random hati
+        function moveHearts() {
+            const hearts = document.querySelectorAll('.heart');
+            hearts.forEach(heart => {
+                const randomX = Math.random() * (window.innerWidth - 50);
+                const randomY = Math.random() * (window.innerHeight - 50);
+                heart.style.left = randomX + 'px';
+                heart.style.top = randomY + 'px';
+            });
+        }
+
+        // Gerakan hati setiap 2 detik
+        setInterval(moveHearts, 2000);
+        moveHearts(); // Jalankan sekali saat load
+
+        // Fungsi untuk tampilkan modal dan mainkan lagu
+        function showModal(index) {
+            const modal = document.getElementById('myModal');
+            const img = document.getElementById('modalImage');
+            const msg = document.getElementById('modalMessage');
+            const music = document.getElementById('bgMusic');
+            img.src = heartData[index][0];
+            msg.textContent = heartData[index][1];
+            modal.style.display = 'flex';
+            // Mainkan lagu saat klik
+            music.play().catch(e => console.log('Autoplay diblokir, lagu akan main saat interaksi.'));
+            // Sembunyikan hati setelah klik
+            document.getElementById('heart' + (index + 1)).style.display = 'none';
+        }
+
+        // Fungsi untuk tutup modal
+        function closeModal() {
+            document.getElementById('myModal').style.display = 'none';
+        }
+
+        // Klik di luar modal untuk tutup
+        window.onclick = function(event) {
+            const modal = document.getElementById('myModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function backToMain() {
+            window.location.href = 'index.html';
+        }
+
+        function nextPage() {
+            window.location.href = 'halaman3.html';
+        }
+    </script>
+</body>
+</html>

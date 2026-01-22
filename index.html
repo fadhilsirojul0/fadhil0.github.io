@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Sayang!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ff9a9e, #fecfef);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: auto; /* Ubah dari hidden agar bisa scroll jika konten lebih tinggi */
+            height: auto; /* Ubah dari hidden agar tinggi menyesuaikan konten */
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 50px;
+            max-width: 100%; /* Pastikan tidak melebihi lebar layar */
+            box-sizing: border-box; /* Agar padding tidak menambah lebar */
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+        img {
+            width: 200px;
+            height: 200px; /* Tetap persegi untuk kotak */
+            object-fit: cover; /* Agar gambar pas di kotak tanpa distorsi */
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            max-width: 100%; /* Responsif: gambar tidak melebihi lebar container */
+        }
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            background: radial-gradient(circle, #ff6b6b, #feca57);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+        .balloon:nth-child(odd) {
+            animation-delay: -2s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* Jarak antar tombol */
+            margin-bottom: 20px;
+            flex-wrap: wrap; /* Agar tombol wrap di layar kecil */
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+            min-width: 150px; /* Minimal lebar tombol agar tidak terlalu kecil */
+        }
+        button:hover {
+            background: #feca57;
+        }
+        .instruction {
+            font-size: 1.2em;
+            margin-top: 20px;
+            color: #ffeaa7;
+        }
+
+        /* MEDIA QUERY UNTUK HP (LAYAR KECIL) */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px; /* Padding lebih kecil di HP */
+            }
+            h1 {
+                font-size: 2em; /* Font judul lebih kecil */
+            }
+            p {
+                font-size: 1.2em; /* Font paragraf lebih kecil */
+            }
+            img {
+                width: 150px; /* Gambar lebih kecil di HP */
+                height: 150px;
+            }
+            .balloon {
+                width: 40px; /* Balon lebih kecil */
+                height: 56px;
+            }
+            button {
+                padding: 12px 20px; /* Tombol lebih kecil */
+                font-size: 1em;
+                min-width: 120px;
+            }
+            .button-container {
+                gap: 10px; /* Jarak tombol lebih kecil */
+            }
+            .instruction {
+                font-size: 1em;
+            }
+        }
+
+        /* MEDIA QUERY UNTUK LAPTOP (LAYAR SEDANG) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            h1 {
+                font-size: 2.5em; /* Sedikit lebih kecil dari desktop besar */
+            }
+            p {
+                font-size: 1.3em;
+            }
+            img {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Happy Birthday, [Silmi Zahroh Aulia]!</h1>
+        <img src="Foto cinta.jpeg" alt="Foto Pacar">
+        <p>Selamat ulang tahun, sayang! Semoga tahun ini penuh kebahagiaan, cinta, dan impian yang tercapai. Aku sayang banget sama kamu. 🎉❤️</p>
+        
+        <!-- Container untuk tombol sejajar -->
+        <div class="button-container">
+            <button onclick="showMessage()">Klik untuk Pesan Khusus </button>
+            <button onclick="nextPage()">Next</button>
+        </div>
+        
+        <p class="instruction"> 🎶</p>
+        
+        <!-- Backsound MP3 -->
+        <audio id="bgMusic" autoplay loop>
+            <source src="lagu sayang.mp3" type="audio/mpeg">
+            Browser Anda tidak mendukung audio.
+        </audio>
+    </div>
+
+    <!-- Balon jatuh animasi -->
+    <div class="balloon" style="left: 10%; animation-duration: 5s;"></div>
+    <div class="balloon" style="left: 20%; animation-duration: 7s;"></div>
+    <div class="balloon" style="left: 30%; animation-duration: 6s;"></div>
+    <div class="balloon" style="left: 40%; animation-duration: 8s;"></div>
+    <div class="balloon" style="left: 50%; animation-duration: 5.5s;"></div>
+    <div class="balloon" style="left: 60%; animation-duration: 7.5s;"></div>
+    <div class="balloon" style="left: 70%; animation-duration: 6.5s;"></div>
+    <div class="balloon" style="left: 80%; animation-duration: 9s;"></div>
+    <div class="balloon" style="left: 90%; animation-duration: 5.8s;"></div>
+
+    <script>
+        function showMessage() {
+            alert("Pesan khusus: Kamu adalah cahaya dalam hidupku. Selamat ulang tahun, cinta! 😘");
+            // Jika autoplay diblokir, klik tombol akan mainkan musik manual
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log('Autoplay diblokir, klik tombol untuk mainkan.'));
+        }
+        
+        function nextPage() {
+            // Navigasi ke halaman mini game
+            window.location.href = 'halaman2.html';
+        }
+    </script>
+</body>
+</html>
